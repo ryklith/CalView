@@ -3,6 +3,7 @@ import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
 import styled from 'styled-components';
 import { formatDayKey } from '../lib/tz';
+import { eventDayKeys } from '../lib/eventDays';
 import './Calendar.css';
 
 const CalendarWrapper = styled.div`
@@ -15,15 +16,7 @@ function CustomCalendar({ events, activeStartDate, onActiveStartDateChange, onSe
   const dayMap = useMemo(() => {
     const map = new Set();
     for (const ev of events) {
-      const endTime = ev.allDay ? ev.end.getTime() - 1 : ev.end.getTime();
-      let cursor = new Date(ev.start);
-      cursor.setHours(12, 0, 0, 0);
-      const last = new Date(endTime);
-      last.setHours(12, 0, 0, 0);
-      while (cursor <= last) {
-        map.add(formatDayKey(cursor));
-        cursor = new Date(cursor.getTime() + 24 * 60 * 60 * 1000);
-      }
+      for (const dayKey of eventDayKeys(ev)) map.add(dayKey);
     }
     return map;
   }, [events]);

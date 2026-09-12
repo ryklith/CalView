@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { formatTime, formatDayKey, formatDayHeader } from '../lib/tz';
+import { formatTime, formatDayKey, formatDayHeader, dayKeyToDate } from '../lib/tz';
+import { eventDayKeys } from '../lib/eventDays';
 
 const ListWrapper = styled.div`
   display: flex;
@@ -89,36 +90,34 @@ const EmptyState = styled.div`
 
 function formatRowTime(event) {
   if (event.allDay) return 'Ganztägig';
-  return `${formatTime(event.start)}`;
+  if (!event.isFirstDay) {
+    // Continuation of an event that started on an earlier day.
+    return event.isLastDay ? `bis ${formatTime(event.end)}` : 'Durchgehend';
+  }
+  return formatTime(event.start);
 }
 
 function expandMultiDay(events, rangeStart, rangeEnd) {
   const out = [];
   for (const ev of events) {
-    const startKey = formatDayKey(ev.start);
-    const endTime = ev.allDay ? ev.end.getTime() - 1 : ev.end.getTime();
-    const endKey = formatDayKey(new Date(endTime));
+    const dayKeys = eventDayKeys(ev);
 
-    if (startKey === endKey) {
-      out.push({ ...ev, dayKey: startKey });
+    if (dayKeys.length === 1) {
+      out.push({ ...ev, dayKey: dayKeys[0], isFirstDay: true, isLastDay: true });
       continue;
     }
 
-    let cursor = new Date(ev.start);
-    cursor.setHours(12, 0, 0, 0);
-    const lastDay = new Date(endTime);
-    lastDay.setHours(12, 0, 0, 0);
-
-    while (cursor <= lastDay) {
-      const dayKey = formatDayKey(cursor);
-      if (
-        (!rangeStart || cursor >= rangeStart) &&
-        (!rangeEnd || cursor <= rangeEnd)
-      ) {
-        out.push({ ...ev, dayKey });
-      }
-      cursor = new Date(cursor.getTime() + 24 * 60 * 60 * 1000);
-    }
+    dayKeys.forEach((dayKey, i) => {
+      const day = dayKeyToDate(dayKey);
+      if (rangeStart && day < rangeStart) return;
+      if (rangeEnd && day > rangeEnd) return;
+      out.push({
+        ...ev,
+        dayKey,
+        isFirstDay: i === 0,
+        isLastDay: i === dayKeys.length - 1,
+      });
+    });
   }
   return out;
 }
@@ -170,7 +169,7 @@ function UpcomingList({
         grouped.map(([dayKey, dayEvents]) => (
           <DaySection key={dayKey} data-day={dayKey}>
             <DayHeader $today={dayKey === todayKey}>
-              {formatDayHeader(dayEvents[0].start)}
+              {formatDayHeader(dayKeyToDate(dayKey))}
             </DayHeader>
             {dayEvents.map((ev, i) => (
               <EventRow

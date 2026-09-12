@@ -15,6 +15,13 @@ export function formatDayKey(date) {
   return formatInTimeZone(date, DISPLAY_TZ, 'yyyy-MM-dd');
 }
 
+// A day key ("yyyy-MM-dd") anchored at 12:00 UTC. Berlin is UTC+1/+2, so the
+// resulting instant always renders back to the same calendar day in DISPLAY_TZ,
+// regardless of the viewer's own time zone or DST.
+export function dayKeyToDate(dayKey) {
+  return new Date(`${dayKey}T12:00:00Z`);
+}
+
 export function formatDayHeader(date) {
   const today = berlinDate(new Date());
   const target = berlinDate(date);
