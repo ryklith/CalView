@@ -1,11 +1,13 @@
+# One service per calendar. Copy this file per instance, or add more services
+# with their own CALVIEW_* values and ports.
 services:
-  app:
-    build:
-      context: .
-      args:
-        # Optional: override the calendar URL at build time.
-        # If unset, the default in src/lib/config.js is used.
-        - REACT_APP_CALENDAR_URL=${REACT_APP_CALENDAR_URL:-}
+  calview:
+    build: .
     ports:
       - "80:80"
+    environment:
+      CALVIEW_CALENDAR_URL: https://calendar.example.org/group/00000000-0000-0000-0000-000000000000/
+      CALVIEW_TITLE: Kalender
+      CALVIEW_EDITING: "true"
+      CALVIEW_EDITOR_USERNAME: group-editor
     restart: unless-stopped

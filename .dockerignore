@@ -1,0 +1,8 @@
+node_modules
+build
+.git
+e2e
+test-results
+playwright-report
+# Local development config; the container writes its own.
+public/config.js

@@ -1,0 +1,27 @@
+# First matching section wins.
+
+# The calendar owner: everything in their own space.
+[owner]
+user: owner
+collection: owner(/.*)?
+permissions: RrWw
+
+# Shared editor login: read and write the events of one calendar, but not
+# delete (d) or overwrite (o) the calendar itself or change its
+# properties (l).
+[public-editor]
+user: editor
+collection: owner/public
+permissions: rwdol
+
+# Everyone else, including anonymous visitors: read only.
+[public-read]
+user: .*
+collection: owner/public
+permissions: r
+
+# Logged-in users may list the server root.
+[root]
+user: .+
+collection:
+permissions: R

@@ -1,0 +1,17 @@
+# Radicale plus the CalView image on different origins, as in production.
+#   docker compose -f e2e/docker-compose.yml up --build -d
+services:
+  radicale:
+    build: ./radicale
+    ports:
+      - "5232:5232"
+
+  calview:
+    build: ..
+    ports:
+      - "8080:80"
+    environment:
+      CALVIEW_CALENDAR_URL: http://localhost:5232/owner/public/
+      CALVIEW_TITLE: Testkalender
+      CALVIEW_EDITING: "true"
+      CALVIEW_EDITOR_USERNAME: editor

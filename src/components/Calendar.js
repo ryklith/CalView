@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
 import styled from 'styled-components';
-import { formatDayKey } from '../lib/tz';
+import { pickerDayKey } from '../lib/tz';
 import { eventDayKeys } from '../lib/eventDays';
 import './Calendar.css';
 
@@ -23,7 +23,7 @@ function CustomCalendar({ events, activeStartDate, onActiveStartDateChange, onSe
 
   const tileContent = ({ date, view }) => {
     if (view !== 'month') return null;
-    if (dayMap.has(formatDayKey(date))) {
+    if (dayMap.has(pickerDayKey(date))) {
       return <div className="event-dot" />;
     }
     return null;

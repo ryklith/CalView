@@ -1,4 +1,8 @@
-/* src/index.css */
+:root {
+  /* Native controls (date/time pickers, scrollbars) in dark style. */
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;

@@ -22,6 +22,14 @@ export function dayKeyToDate(dayKey) {
   return new Date(`${dayKey}T12:00:00Z`);
 }
 
+// The day a date picker (react-calendar) means: it hands out local midnight
+// of the viewer's own time zone, so read the local calendar fields, not the
+// instant.
+export function pickerDayKey(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 export function formatDayHeader(date) {
   const today = berlinDate(new Date());
   const target = berlinDate(date);

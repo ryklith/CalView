@@ -17,12 +17,31 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "config": "CALVIEW_HTML_DIR=public sh docker/write-config.sh",
+    "test:e2e": "playwright test --config e2e/playwright.config.js"
   },
   "eslintConfig": {
     "extends": [
       "react-app",
       "react-app/jest"
+    ],
+    "overrides": [
+      {
+        "files": [
+          "e2e/**/*.js",
+          "scripts/**/*.js"
+        ],
+        "env": {
+          "node": true
+        },
+        "rules": {
+          "testing-library/prefer-screen-queries": "off",
+          "jest/no-standalone-expect": "off",
+          "jest/valid-title": "off",
+          "testing-library/no-node-access": "off"
+        }
+      }
     ]
   },
   "browserslist": {
@@ -36,5 +55,15 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^ical\\.js$": "<rootDir>/node_modules/ical.js/dist/ical.es5.cjs"
+    },
+    "globalSetup": "<rootDir>/scripts/jest-global-setup.js"
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@playwright/test": "^1.65.2"
   }
 }

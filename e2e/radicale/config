@@ -1,0 +1,26 @@
+# Radicale for the end-to-end tests. The [auth], [rights] and [headers]
+# parts mirror the setup the README recommends for production.
+[server]
+hosts = 0.0.0.0:5232
+
+[auth]
+type = htpasswd
+htpasswd_filename = /etc/radicale/users
+htpasswd_encryption = plain
+delay = 0
+
+[rights]
+type = from_file
+file = /etc/radicale/rights
+
+[storage]
+filesystem_folder = /var/lib/radicale/collections
+
+[headers]
+Access-Control-Allow-Origin = *
+Access-Control-Allow-Methods = GET, HEAD, PUT, DELETE, PROPFIND, REPORT, OPTIONS
+Access-Control-Allow-Headers = Authorization, Content-Type, Depth, If-Match, If-None-Match
+Access-Control-Expose-Headers = ETag
+
+[logging]
+level = info
